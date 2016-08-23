@@ -6,23 +6,37 @@ Template can be placed in engine project dir (not implemented yet), or you can u
 
 You can inject any fields from config.json of your project to template or it's name.
 Supported next syntax of template injections:
+
+
 ***field injection:***
+
 ```{!<blocks>.<field>!}```
+
 example:
+
 ```{!qt.libs!}```
 
+
 ***single line python expression:***
+
 ```{?<expression>?}```
+
 example:
+
 ```{?qt["libs"]?}```
 
-***if condition block (nested condition is not supported yet):***
+
+
+***if condition block (nested conditions are not supported yet)***
+
 ```
 {?IF <python expression>?}
 <body>
 {?ENDIF?}
 ```
+
 example:
+
 ```
 {?IF not console_mode?}
     return GLUTMgr::mainLoop();
@@ -33,10 +47,15 @@ example:
 ```
 
 ***ifdef condition block:***
+
+```
 {?IFDEF <python expression>?}
 <body>
 {?ENDIF?}
+```
+
 example:
+
 ```
 {?IFDEF qt ?}
 {? "LIBS += " + qt["libs"] if "libs" in qt else "" ?}
