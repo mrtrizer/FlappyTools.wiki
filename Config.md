@@ -1,6 +1,6 @@
 ***Templates***
 
-FlappyEngine uses a paradigm of templates to generate project for target platforms. A simple project template consists of one, of few files, which contains injections of Python code and setting names. At most, project templates are looks like PHP files. This approach provides easy way of adding support for new platforms and modification of existing project templates.
+FlappyEngine uses a paradigm of templates to generate project for target platforms. A simple project template consists of one, of few files, which contains injections of Python code and setting names. In fact, the project templates look like some kind of PHP files. This approach provides easy way of adding support for new platforms and modification of existing project templates.
 
 
 All user-defined templates should be placed to ```/templates/``` dir at the root of the project. You can look at predefined templates from template folder at engine root as examples.
