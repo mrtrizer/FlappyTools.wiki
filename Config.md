@@ -3,10 +3,10 @@
 FlappyEngine uses a paradigm of templates to generate project for target platforms. A simple project template consists of one, of few files, which contains injections of Python code and setting names. In fact, the project templates look like some kind of PHP files. This approach provides easy way of adding support for new platforms and modification of existing project templates.
 
 
-All user-defined templates should be placed to ```/templates/``` dir at the root of the project. You can look at predefined templates from template folder at engine root as examples.
+All user-defined templates should be placed to ```/templates/``` dir at the root of the project. You can look at the predefined templates from template folder at engine root as examples.
 
 
-Very often, it's need to extend a simple project generation from template. You can do that by adding build extensions, written on Python. Extensions can be called from injections in template files to provide complicated ways of project generation, manipulate files, environment and other stuff. You can add Extensions for each generation step: project generation, resource building and resource copying, to control your build flow. Engine already contains a suite of some useful functions to simplify template building.
+Very often, it's need to extend a simple project generation from template. You can do that by adding build extensions, written on Python. Extensions can be called from injections in template files to provide complicated ways of project generation, file manipulation and other stuff. You can add Extensions for each generation step: project generation, resource building and resource copying, to control your build flow. Engine already contains a suite of some useful functions to simplify template building.
 
 
 Generator performs substitution of special-formatted setting names with values from configuration files. Setting names should be enclosed to brace block ```{![<platform>].<setting>!}``` to be substituted. File names also can contain substitution blocks. For example, Qt project file can be represented as ```{!qt.project_name!}.pro```.
