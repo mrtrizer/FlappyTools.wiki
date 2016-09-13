@@ -2,43 +2,6 @@
 
 FlappyEngine uses a paradigm of templates to generate project for target platforms. A simple project template consists of one, of few files, which contains injections of Python code and setting names. In fact, the project templates look like some kind of PHP files. This approach provides easy way of adding support for new platforms and modification of existing project templates.
 
-Example of template for qt project:
-```
-QT += core
-
-TARGET = {!name!}
-CONFIG += console
-CONFIG -= app_bundle
-
-TEMPLATE = app
-INCLUDEPATH += ../../src
-INCLUDEPATH += ../../build/src/
-{?printList(inc_dirs,"INCLUDEPATH += ../../*\n")?}
-
-include("../../{!engine!}/src/FlappyEngine.pri")
-
-QMAKE_CXXFLAGS += -std=c++1y
-DEFINES += VIEW_TYPE=GL
-DEFINES += QT_NO_KEYWORDS
-
-{?IFDEF qt ?}
-{? "LIBS += " + qt["libs"] if "libs" in qt else "" ?}
-{? "QMAKE_CXXFLAGS += " + qt["cxxflags"] if "cxxflags" in qt else "" ?}
-{?ENDIF?}
-
-SOURCES += main.cpp
-HEADERS += ../../build/src/config.h
-
-{?printList(fileList(projectDir + "/src/",".cpp"),"SOURCES += ../../src/*\n",exclude)?}
-{?printList(fileList(projectDir + "/src/",".h"),"HEADERS += ../../src/*\n",exclude)?}
-
-prebuildTarget.target = prebuild
-prebuildTarget.depends = FORCE
-....
-
-```
-
-
 
 All user-defined templates should be placed to ```/templates/``` dir at the root of the project. You can look at the predefined templates from template folder at engine root as examples.
 
@@ -51,6 +14,15 @@ Generator performs substitution of special-formatted setting names with values f
 
 Also, generator evaluates single-line python code, enclosed in braces with question marks ```{?callSomeMethod()?}```. What can you do in one-line python code? You can invoke a method from extension, for example, concatenate strings and other. So, python injections are not intended for complicated logic, they are rather suites for communication with extension scripts.
 
+A piece of qt project template for example:
+```
+...
+TARGET = {!name!}
+...
+{?printList(fileList(projectDir + "/src/",".cpp"),"SOURCES += ../../src/*\n",exclude)?}
+...
+
+```
 
 There are also condition blocks and other useful things. See an article about templates for details.
 
