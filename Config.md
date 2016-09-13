@@ -3,19 +3,22 @@
 FlappyEngine uses a paradigm of templates to generate project for target platforms. A simple project template consists of one, of few files, which contains injections of Python code and setting names. At most, project templates are looks like PHP files. This approach provides easy way of adding support for new platforms and modification of existing project templates.
 
 
-Very Often, it's need to extend a simple project generation from template. You can do that by adding build extensions, written on Python. Extensions can be called from injections in template files to provide complicated ways of project generation, manipulate files, environment and other stuff. You can add Extensions for each generation step: project generation, resource building and resource copying, to control your build flow.
+All user-defined templates should be placed to ```/templates/``` dir at the root of the project. You can look at predefined templates from template folder at engine root as examples.
+
+
+Very often, it's need to extend a simple project generation from template. You can do that by adding build extensions, written on Python. Extensions can be called from injections in template files to provide complicated ways of project generation, manipulate files, environment and other stuff. You can add Extensions for each generation step: project generation, resource building and resource copying, to control your build flow. Engine already contains a suite of some useful functions to simplify template building.
 
 
 Generator performs substitution of special-formatted setting names with values from configuration files. Setting names should be enclosed to brace block ```{![<platform>].<setting>!}``` to be substituted. File names also can contain substitution blocks. For example, Qt project file can be represented as ```{!qt.project_name!}.pro```.
 
 
-FlappyEngine already has templates for some general platforms already:
+FlappyEngine already provides templates for some general platforms by default:
 - qt - Project for Qt5.5
 - cmake - Project for CMake2.8
 - android - Gradle project for Android Studio
 - ios - XCode 7 project for iOS 7 and higher
 
-You can fork and modify any of the standard templates for your needs, or override some of they parts.
+You can fork and modify any of the standard templates for your needs.
 
 
 
