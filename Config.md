@@ -1,10 +1,31 @@
-The project generation system can generate project for several platforms, using project templates. To configure generation process and final projects itself, you can put particular settings to the configuration files. There are can be multiple files with settings, which can describe different build configuration, Debug and Release in simplest case.
-Configuration files use json format for setting representation. All common settings of project placed at the root of json document. And platform-specific settings are distinguished to separate json blocks.
+***Templates***
 
-To configure steps of project building for different platforms, you can change a configuration file ```flappy.json``` at the root of flappy project directory. There are global and platform specific settings. Global settings affect common settings, such as a project name, a engine path, a source path, etc. Platform specific settings help to configure building for different targets, iOS or Android for example. 
-Global settings are placed at the root of the json tree, and specific settings are distinguished to the json objects with predefined names. Platform settings are also predefined and used in project generation. 
-Thus, next platforms are available in current version:
+FlappyEngine uses a paradigm of templates to generate project for target platforms. A simple project template consists of one, of few files, which contains injections of Python code and setting names. At most, project templates are looks like PHP files. This approach provides easy way of adding support for new platforms and modification of existing project templates.
+
+
+Very Often, it's need to extend a simple project generation from template. You can do that by adding build extensions, written on Python. Extensions can be called from injections in template files to provide complicated ways of project generation, manipulate files, environment and other stuff. You can add Extensions for each generation step: project generation, resource building and resource copying, to control your build flow.
+
+
+Generator performs substitution of special-formatted setting names with values from configuration files. Setting names should be enclosed to brace block ```{![<platform>].<setting>!}``` to be substituted. File names also can contain substitution blocks. For example, Qt project file can be represented as ```{!qt.project_name!}.pro```.
+
+
+FlappyEngine already has templates for some general platforms already:
 - qt - Project for Qt5.5
 - cmake - Project for CMake2.8
 - android - Gradle project for Android Studio
 - ios - XCode 7 project for iOS 7 and higher
+
+You can fork and modify any of the standard templates for your needs, or override some of they parts.
+
+
+
+***Configurations***
+
+The project generation system can generate project for several platforms, using project templates. To configure generation process and final projects itself, you can put particular settings to configuration files. There are can be multiple files with settings, which can describe different build configuration, Debug and Release in simplest case.
+Configuration files use json format for setting representation. All common settings of project are placed at the root of json document. And platform-specific settings are distinguished to separate json blocks. Global settings affect common settings, such as a project name, an engine path, a source path, etc. Platform-specific settings help to configure building for different targets, iOS or Android for example.
+
+
+One of the general ideas of configuration is overriding. You can create multiple configuration files and define order of they processing. Last configuration files will override settings of previous. So, you able create separate configuration files for QA, Developers, Presentations and other need. Each configuration will modify only particular fields of your configuration. It's also works the same way for sub projects.
+
+
+The standard configuration works the same way. There are one predefined configuration for all projects, which overridden by project configuration of your project.
