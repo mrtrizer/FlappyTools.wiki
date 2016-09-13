@@ -1,4 +1,4 @@
-Template can be placed in engine project dir (not implemented yet), or you can use one of default templates for next targets:
+Template can be placed to project dir (not implemented yet), or you can use one of default templates for next targets:
 * Qt5 - qt
 * CMake - cmake
 * iOS - ios
