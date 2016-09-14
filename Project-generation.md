@@ -35,6 +35,8 @@ FlappyEngine already provides templates for some general platforms by default:
 
 You can fork and modify any of the standard templates for your needs.
 
+See detailed description of available template injections: [Template format](https://github.com/mrtrizer/FlappyTools/wiki/Template-format)
+
 
 
 ## Configurations
