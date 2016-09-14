@@ -12,7 +12,7 @@ Very often, it's need to extend a simple project generation from template. You c
 Generator performs substitution of special-formatted setting names with values from configuration files. Setting names should be enclosed to brace block ```{![<platform>].<setting>!}``` to be substituted. File names also can contain substitution blocks. For example, Qt project file can be represented as ```{!qt.project_name!}.pro```.
 
 
-Also, generator evaluates single-line python code, enclosed in braces with question marks ```{?callSomeMethod()?}```. What can you do in one-line python code? You can invoke a method from extension, for example, concatenate strings and other. So, python injections are not intended for complicated logic, they are rather suites for communication with extension scripts.
+Moreover, generator evaluates single-line python code, enclosed in braces with question marks ```{?callSomeMethod()?}```. What can you do in one-line python code? You can invoke a method from extension, for example, concatenate strings and other. So, python injections are not intended for complicated logic, they are rather suites for communication with extension scripts.
 
 A piece of qt project template for example:
 ```
