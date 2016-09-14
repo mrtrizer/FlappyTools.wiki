@@ -45,7 +45,8 @@ The project generation system can generate project for several platforms, using 
 Configuration files use json format for setting representation. All common settings of project are placed at the root of json document. And platform-specific settings are distinguished to separate json blocks. Global settings affect common settings, such as a project name, an engine path, a source path, etc. Platform-specific settings help to configure building for different targets, iOS or Android for example.
 
 
-One of the general ideas of configuration is overriding. You can create multiple configuration files and define order of they processing. Last configuration files will override settings of previous. So, you able create separate configuration files for QA, Developers, Presentations and other need. Each configuration will modify only particular fields of your configuration. It's also works the same way for sub projects.
+One of the general ideas of configuration is overriding. You can create multiple configuration files and define order of they processing. Last configuration files will override settings of previous. So, you able create separate configuration files for QA, Developers, Presentations and other need. Each configuration will modify only particular fields of your configuration. It's also works the same way for sub projects. See an illustration below.
 
+![](images/config_overriding.png)
 
 The standard configuration works the same way. There are one predefined configuration for all projects, which overridden by project configuration of your project.
