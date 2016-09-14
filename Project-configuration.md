@@ -1,4 +1,4 @@
-***Templates***
+## Templates
 
 FlappyEngine uses a paradigm of templates to generate project for target platforms. A simple project template consists of one, or few files, with injections of Python code and setting names. In fact, the project templates look like some kind of PHP files. This approach provides easy way of adding support for new platforms and modification of existing project templates.
 
@@ -37,7 +37,7 @@ You can fork and modify any of the standard templates for your needs.
 
 
 
-***Configurations***
+## Configurations
 
 The project generation system can generate project for several platforms, using project templates. To configure generation process and final projects itself, you can put particular settings to configuration files. There are can be multiple files with settings, which can describe different build configuration, Debug and Release in simplest case.
 Configuration files use json format for setting representation. All common settings of project are placed at the root of json document. And platform-specific settings are distinguished to separate json blocks. Global settings affect common settings, such as a project name, an engine path, a source path, etc. Platform-specific settings help to configure building for different targets, iOS or Android for example.
