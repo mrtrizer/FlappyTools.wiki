@@ -9,9 +9,25 @@ Draws:
 
 Example of possible project template:
 ```
+// {!config.name!}.pro
+QT += core
+
+TARGET = {!name!}
+CONFIG += console
+CONFIG -= app_bundle
+CONFIG += c++14
+
+TEMPLATE = app
+
+{?
+var srcList = config.src_list.map(function(item) {
+    return path.join({OUT_PATH, item});
+});
+?}
+
 {? 
 searchFiles(config.src_list, ".*\.h").forEach(function(item) { 
-    print(item);
+    print("HEADERS += " + item + "\");
 });
 ?}
 
